@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "RANI JAYY!"
+version = "1.0.0"
+id = "artifacts/rani-jayy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20053
+
+[services.development]
+run = "pnpm --filter @workspace/rani-jayy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rani-jayy", "run", "build" ]
+publicDir = "artifacts/rani-jayy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20053"
+BASE_PATH = "/"
